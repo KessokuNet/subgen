@@ -4,7 +4,7 @@ ARG ROCM_BASE=rocm6_gfx803_base:6.4
 ARG MAX_JOBS=8
 ARG PYTORCH_ROCM_ARCH=gfx803
 
-FROM ${ROCM_BASE} as builder
+FROM quay.io/cappy_ishihara/${ROCM_BASE} as builder
 
 SHELL ["/bin/bash", "-c"]  
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -72,7 +72,7 @@ RUN echo "** BUILDING Torchaudio **" && \
 # End of building pytorch and torchvision WHL-Files
 ###########
 
-FROM ${ROCM_BASE} as builder_ct2
+FROM quay.io/cappy_ishihara/${ROCM_BASE} as builder_ct2
 
 ##### Prepare Conda for CTranslate-for-ROCm
 ## Install miniconda for WhisperX
@@ -125,7 +125,7 @@ RUN --mount=type=cache,target=/root/.cache/pip pip install -r install_requiremen
     true
 
 
-FROM ${ROCM_BASE} as runtime
+FROM quay.io/cappy_ishihara/${ROCM_BASE} as runtime
     # Runtime env
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
